@@ -8,42 +8,38 @@
 import { useState } from "react"
 
 export default function App() {
-  const [errors, setError] = useState("")
-  const [u1Attack, setU1Attack] = useState("10")
-  const [u1AtkSpd, setU1AtkSpd] = useState("1")
-  const [u1DPS, setU1DPS] = useState(null)
-  const [u1Health, setU1Health] = useState("100")
-  const [u1TTK, setU1TTK] = useState(null)
+  const [errors, setErrors] = useState("")
+  const [attack, setAttack] = useState("10")
+  const [atkSpd, setAtkSpd] = useState("1")
+  const [dps, setDPS] = useState(null)
+  const [ttk, setTTK] = useState(null)
+  const [crit, setCrit] = useState("0")
+  const [critMult, setCritMult] = useState("2")
 
-  const [u2Attack, setU2Attack] = useState("10")
-  const [u2AtkSpd, setU2AtkSpd] = useState("1")
-  const [u2DPS, setU2DPS] = useState(null)
-  const [u2Health, setU2Health] = useState("100")
-  const [u2TTK, setU2TTK] = useState(null)
+  const [targetHealth, setTargetHealth] = useState("100")
+  const [targetDodge, setTargetDodge] = useState("0")
+  const [targetArmor, setTargetArmor] = useState("0")
 
   function handleClick() {
     const messages = [
-      checkField(u1Attack,"Unit 1 Attack",1,9999999),
-      checkField(u1AtkSpd,"Unit 1 Attacks per Second",0.1,9999999),
-      checkField(u1Health,"Unit 1 Health",1,9999999),
-      checkField(u2Attack,"Unit 2 Attack",1,9999999),
-      checkField(u2AtkSpd,"Unit 2 Attacks per Second",0.1,9999999),
-      checkField(u2Health,"Unit 2 Health",1,9999999)
+      checkField(attack,"Unit's Attack",1,9999999),
+      checkField(atkSpd,"Unit's Attacks per Second",0.1,9999999),
+      checkField(crit,"Unit's Critical Chance",0,100),
+      checkField(critMult,"Unit's Critical Damage Multiplier",1,10),
+      checkField(targetHealth,"Target's Health",1,9999999),
+      checkField(targetDodge,"Target's Dodge Chance",0,95),
+      checkField(targetArmor,"Target's Armor",0,9999999)            
     ].filter((message) => message !== "")
     if (messages.length > 0) {
-      setError(messages.join(" "))
+      setErrors(messages.join(" "))
       return
     }
-    setError("")
+    setErrors("")
 
-    const newU1DPS = Number(u1Attack) * Number(u1AtkSpd)
-    const newU2DPS = Number(u2Attack) * Number(u2AtkSpd)    
+    const newDPS = Number(attack) * Number(atkSpd)  
 
-    setU1DPS(newU1DPS)
-    setU1TTK(Number(u2Health) / newU1DPS)
-
-    setU2DPS(newU2DPS)
-    setU2TTK(Number(u1Health) / newU2DPS)
+    setDPS(newDPS)
+    setTTK(Number(targetHealth) / newDPS)
   }
 
   function checkField(text, name, min, max) {
@@ -59,22 +55,19 @@ export default function App() {
 
   return (
     <main>
-      <label>Unit 1 Attack: <input value={u1Attack} className="border" type="number" onChange={(e) => setU1Attack(e.target.value)}/><br/></label>
-      <label>Unit 1 Attacks/s: <input value={u1AtkSpd} className="border" type="number" onChange={(e) => setU1AtkSpd(e.target.value)}/><br/></label>
-      <label>Unit 1 Health: <input value={u1Health} className="border" type="number" onChange={(e) => setU1Health(e.target.value)}/><br/></label>
+      <label>Unit's Attack: <input value={attack} className="border" type="number" onChange={(e) => setAttack(e.target.value)}/><br/></label>
+      <label>Unit's Attacks/s: <input value={atkSpd} className="border" type="number" onChange={(e) => setAtkSpd(e.target.value)}/>/s<br/></label>
+      <label>Unit's Critical Chance: <input value={crit} className="border" type="number" onChange={(e) => setCrit(e.target.value)}/>%<br/></label>
+      <label>Unit's Critical Damage Multiplier: <input value={critMult} className="border" type="number" onChange={(e) => setCritMult(e.target.value)}/><br/></label>
 
-      <label>Unit 2 Attack: <input value={u2Attack} className="border" type="number" onChange={(e) => setU2Attack(e.target.value)}/><br/></label>
-      <label>Unit 2 Attacks/s: <input value={u2AtkSpd} className="border" type="number" onChange={(e) => setU2AtkSpd(e.target.value)}/><br/></label>
-      <label>Unit 2 Health: <input value={u2Health} className="border" type="number" onChange={(e) => setU2Health(e.target.value)}/><br/></label>
-
+      <label>Target's Health: <input value={targetHealth} className="border" type="number" onChange={(e) => setTargetHealth(e.target.value)}/><br/></label>
+      <label>Target's Dodge Chance: <input value={targetDodge} className="border" type="number" onChange={(e) => setTargetDodge(e.target.value)}/>%<br/></label>
+      <label>Target's Armor: <input value={targetArmor} className="border" type="number" onChange={(e) => setTargetArmor(e.target.value)}/><br/></label>
 
       <button className="border" onClick={handleClick}>Calculate</button>
       {errors && <p className="text-red-500">{errors}</p>}
-      {u1DPS !== null && <p>Unit 1 DPS: {u1DPS.toFixed(2)}<br/></p>}
-      {u1TTK !== null && <p>Unit 1 kills Unit 2 in: {u1TTK.toFixed(2)} seconds<br/></p>}
-
-      {u2DPS !== null && <p>Unit 2 DPS: {u2DPS.toFixed(2)}<br/></p>}
-      {u2TTK !== null && <p>Unit 2 kills Unit 1 in: {u2TTK.toFixed(2)} seconds<br/></p>}
+      {dps !== null && <p>Unit's DPS: {dps.toFixed(2)}<br/></p>}
+      {ttk !== null && <p>Unit kills Target in: {ttk.toFixed(2)} seconds<br/></p>}
     </main>
   )
 }
