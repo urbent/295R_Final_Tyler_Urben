@@ -11,14 +11,18 @@ export default function App() {
   const [errors, setErrors] = useState("")
   const [attack, setAttack] = useState("10")
   const [atkSpd, setAtkSpd] = useState("1")
-  const [dps, setDPS] = useState(null)
-  const [ttk, setTTK] = useState(null)
   const [crit, setCrit] = useState("0")
   const [critMult, setCritMult] = useState("2")
 
   const [targetHealth, setTargetHealth] = useState("100")
   const [targetDodge, setTargetDodge] = useState("0")
   const [targetArmor, setTargetArmor] = useState("0")
+
+  const [dps, setDPS] = useState(null)
+  const [ttk, setTTK] = useState(null)
+  const [avgHit, setAvgHit] = useState(null)
+  const [hitsToKill, setHitsToKill] = useState(null)
+  const [percentPerHit, setPercentPerHit] = useState(null)
 
   function handleClick() {
     const messages = [
@@ -36,10 +40,27 @@ export default function App() {
     }
     setErrors("")
 
-    const newDPS = Number(attack) * Number(atkSpd)  
+    const newAttack = Number(attack)
+    const newAtkSpd = Number(atkSpd)
+    const newCrit = Number(crit) / 100
+    const newCritMult = Number(critMult)
+    const newHealth = Number(targetHealth)
+    const newDodge = Number(targetDodge) / 100
+    const newArmor = Number(targetArmor)
 
+    const normalHit = Math.max((newAttack - newArmor), 1)
+    const critHit = Math.max((newAttack * newCritMult - newArmor), 1)
+    const newAvgHit = (normalHit * (1 - newCrit) + critHit * newCrit) * (1 - newDodge)
+    const newDPS = newAvgHit * newAtkSpd
+    const newTTK = newHealth / newDPS
+    const newHitsToKill = Math.ceil(newHealth / normalHit)
+    const newPercentPerHit = newAvgHit / newHealth * 100
+
+    setAvgHit(newAvgHit)
     setDPS(newDPS)
-    setTTK(Number(targetHealth) / newDPS)
+    setTTK(newTTK)
+    setHitsToKill(newHitsToKill)
+    setPercentPerHit(newPercentPerHit)
   }
 
   function checkField(text, name, min, max) {
@@ -66,8 +87,11 @@ export default function App() {
 
       <button className="border" onClick={handleClick}>Calculate</button>
       {errors && <p className="text-red-500">{errors}</p>}
-      {dps !== null && <p>Unit's DPS: {dps.toFixed(2)}<br/></p>}
-      {ttk !== null && <p>Unit kills Target in: {ttk.toFixed(2)} seconds<br/></p>}
+      {avgHit !== null && <p>Average Damage Per Hit: {avgHit.toFixed(2)}<br/></p>}
+      {dps !== null && <p>Damage per second: {dps.toFixed(2)}<br/></p>}
+      {ttk !== null && <p>Time to kill target: {ttk.toFixed(2)} seconds<br/></p>}
+      {hitsToKill !== null && <p>Hits to kill target: {hitsToKill} <br/></p>}
+      {percentPerHit !== null && <p>Health percent per hit: {percentPerHit.toFixed(2)}%<br/></p>}
     </main>
   )
 }
