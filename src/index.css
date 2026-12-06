@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Lets the JSX use className="font-terminal" for the VT323 font loaded in index.html */
+@theme {
+  --font-terminal: "VT323", monospace;
+}

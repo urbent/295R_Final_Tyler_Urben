@@ -3,10 +3,9 @@
  * The top-level component for Damage Lab.
  */
 
-import { Routes } from "react-router"
-import { Route } from "react-router"
+import { Routes, Route } from "react-router"
 
-import Layout from "./pages/layout.jsx"
+import Layout from "./pages/Layout.jsx"
 import Calculator from "./pages/Calculator.jsx"
 import About from "./pages/About.jsx"
 

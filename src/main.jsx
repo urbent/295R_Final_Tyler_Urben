@@ -1,8 +1,8 @@
 /*
  * Damage Lab
  * A combat-balancing tool for hobby and indie game developers. Enter stats
- * for two units to see DPS and time to kill, then simulate many fights to see
- * how the numbers play out, before coding them into a game.
+ * for a unit and its target to see DPS, time to kill and hits to kill
+ * before coding the numbers into a game.
  *
  * Author: Tyler Urben
  * Created: 11/30/2026

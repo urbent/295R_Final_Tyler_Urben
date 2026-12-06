@@ -1,9 +1,16 @@
 /*
  * Calculator.jsx
- * The Calculator for Damage Labs
+ * The Calculator for Damage Lab
  */
 
 import { useState } from "react"
+
+// Tailwind classes reused by every box, label, input and result line
+const boxStyle = "rounded-lg border border-zinc-700 bg-zinc-900 p-4"
+const headingStyle = "mb-3 text-lg font-semibold text-white"
+const labelStyle = "mb-2 flex items-center justify-between gap-2 text-zinc-300"
+const inputStyle = "w-28 rounded border border-zinc-600 bg-black px-2 py-1 text-right text-white focus:border-green-400 focus:outline-none"
+const resultStyle = "flex justify-between border-b border-zinc-800 py-1 text-zinc-300 last:border-b-0"
 
 export default function Calculator() {
   const [errors, setErrors] = useState("")
@@ -73,23 +80,40 @@ export default function Calculator() {
   }
 
   return (
-    <main>
-      <label>Unit's Attack: <input value={attack} className="border" type="number" onChange={(e) => setAttack(e.target.value)}/><br/></label>
-      <label>Unit's Attacks/s: <input value={atkSpd} className="border" type="number" onChange={(e) => setAtkSpd(e.target.value)}/>/s<br/></label>
-      <label>Unit's Critical Chance: <input value={crit} className="border" type="number" onChange={(e) => setCrit(e.target.value)}/>%<br/></label>
-      <label>Unit's Critical Damage Multiplier: <input value={critMult} className="border" type="number" onChange={(e) => setCritMult(e.target.value)}/><br/></label>
+    <main className="mx-auto max-w-3xl p-4">
+      <p className="mb-4 text-zinc-400">Enter your unit's and target's stats, then click Calculate.</p>
 
-      <label>Target's Health: <input value={targetHealth} className="border" type="number" onChange={(e) => setTargetHealth(e.target.value)}/><br/></label>
-      <label>Target's Dodge Chance: <input value={targetDodge} className="border" type="number" onChange={(e) => setTargetDodge(e.target.value)}/>%<br/></label>
-      <label>Target's Armor: <input value={targetArmor} className="border" type="number" onChange={(e) => setTargetArmor(e.target.value)}/><br/></label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <section className={boxStyle}>
+          <h2 className={headingStyle}>Unit</h2>
+          <label className={labelStyle}>Attack <input value={attack} className={inputStyle} type="number" onChange={(e) => setAttack(e.target.value)}/></label>
+          <label className={labelStyle}>Attacks per second (/s) <input value={atkSpd} className={inputStyle} type="number" onChange={(e) => setAtkSpd(e.target.value)}/></label>
+          <label className={labelStyle}>Critical chance (%) <input value={crit} className={inputStyle} type="number" onChange={(e) => setCrit(e.target.value)}/></label>
+          <label className={labelStyle}>Critical damage multiplier (x) <input value={critMult} className={inputStyle} type="number" onChange={(e) => setCritMult(e.target.value)}/></label>
+        </section>
 
-      <button className="border" onClick={handleClick}>Calculate</button>
-      {errors && <p className="text-red-500">{errors}</p>}
-      {avgHit !== null && <p>Average Damage Per Hit: {avgHit.toFixed(2)}<br/></p>}
-      {dps !== null && <p>Damage per second: {dps.toFixed(2)}<br/></p>}
-      {ttk !== null && <p>Time to kill target: {ttk.toFixed(2)} seconds<br/></p>}
-      {hitsToKill !== null && <p>Hits to kill target: {hitsToKill} <br/></p>}
-      {percentPerHit !== null && <p>Health percent per hit: {percentPerHit.toFixed(2)}%<br/></p>}
+        <section className={boxStyle}>
+          <h2 className={headingStyle}>Target</h2>
+          <label className={labelStyle}>Health <input value={targetHealth} className={inputStyle} type="number" onChange={(e) => setTargetHealth(e.target.value)}/></label>
+          <label className={labelStyle}>Dodge chance (%) <input value={targetDodge} className={inputStyle} type="number" onChange={(e) => setTargetDodge(e.target.value)}/></label>
+          <label className={labelStyle}>Armor <input value={targetArmor} className={inputStyle} type="number" onChange={(e) => setTargetArmor(e.target.value)}/></label>
+        </section>
+      </div>
+
+      <button className="mt-4 w-full rounded-lg bg-green-500 px-4 py-2 font-semibold text-black hover:bg-green-400" onClick={handleClick}>Calculate</button>
+
+      {errors && <p className="mt-4 rounded-lg border border-red-500 bg-red-950 p-3 text-red-300">{errors}</p>}
+
+      {dps !== null && (
+        <section className={boxStyle + " mt-4"}>
+          <h2 className={headingStyle}>Results</h2>
+          <p className={resultStyle}>Average damage per hit <span className="font-semibold text-white">{avgHit.toFixed(2)}</span></p>
+          <p className={resultStyle}>Damage per second <span className="font-semibold text-white">{dps.toFixed(2)}</span></p>
+          <p className={resultStyle}>Time to kill target <span className="font-semibold text-white">{ttk.toFixed(2)} seconds</span></p>
+          <p className={resultStyle}>Hits to kill target (without crits) <span className="font-semibold text-white">{hitsToKill}</span></p>
+          <p className={resultStyle}>Health percent per hit <span className="font-semibold text-white">{percentPerHit.toFixed(2)}%</span></p>
+        </section>
+      )}
     </main>
   )
 }
