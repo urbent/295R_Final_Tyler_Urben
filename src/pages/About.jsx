@@ -1,6 +1,9 @@
 /*
  * About.jsx
  * The description and instructions for running Damage Lab
+ * 
+ * Author: Tyler Urben
+ * Created: 11/30/2026
  */
 
 import { Link } from "react-router"

@@ -1,6 +1,9 @@
 /*
  * Layout.jsx
  * The page navigation for Damage Lab
+ *
+ * Author: Tyler Urben
+ * Created: 11/30/2026
  */
 
 import { NavLink, Outlet } from "react-router"

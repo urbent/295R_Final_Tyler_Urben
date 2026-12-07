@@ -1,6 +1,9 @@
 /*
  * Calculator.jsx
  * The Calculator for Damage Lab
+ *
+ * Author: Tyler Urben
+ * Created: 11/30/2026
  */
 
 import { useState } from "react"

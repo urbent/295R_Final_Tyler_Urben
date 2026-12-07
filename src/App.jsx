@@ -1,6 +1,9 @@
 /*
  * App.jsx
  * The top-level component for Damage Lab.
+ *  
+ * Author: Tyler Urben
+ * Created: 11/30/2026
  */
 
 import { Routes, Route } from "react-router"
