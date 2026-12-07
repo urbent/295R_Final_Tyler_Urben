@@ -3,6 +3,8 @@
  * The description and instructions for running Damage Lab
  */
 
+import { Link } from "react-router"
+
 export default function About() {
     return (
         <main className="mx-auto max-w-3xl p-4">
@@ -17,6 +19,7 @@ export default function About() {
                     <li>Every hit does at least 1 damage.</li>
                     <li>Dodge chance is capped at 95%.</li>
                 </ul>
+                <Link to="/calculator" className="mt-4 block rounded-lg bg-green-500 px-4 py-2 text-center font-semibold text-black hover:bg-green-400">Open the Calculator</Link>
             </section>
         </main>
     )

@@ -19,8 +19,8 @@ export default function Layout() {
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 p-4">
           <h1 className="font-terminal text-4xl text-green-400">Damage Lab</h1>
           <nav className="flex gap-2 font-terminal text-2xl">
-            <NavLink className={linkStyle} to="/">Calculator</NavLink>
-            <NavLink className={linkStyle} to="/about">About</NavLink>
+            <NavLink className={linkStyle} to="/">About</NavLink>
+            <NavLink className={linkStyle} to="/calculator">Calculator</NavLink>
           </nav>
         </div>
       </header>

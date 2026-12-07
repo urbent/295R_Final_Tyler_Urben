@@ -13,8 +13,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Calculator />} />
-        <Route path="about" element={<About />} />
+        <Route index element={<About />} />
+        <Route path="calculator" element={<Calculator />} />
       </Route>
     </Routes>
   )
