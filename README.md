@@ -9,7 +9,7 @@ A combat-balancing tool for hobby and indie game developers. Enter stats for you
 
 - **Live site:** https://urbent-damage-lab.onrender.com/
 - **Demo video:** https://youtu.be/yNuxtEw6JVI
-- **Walkthrough video:** (coming later)
+- **Walkthrough video:** https://youtu.be/RZot49nbUnM
 
 ## Running Locally
 
